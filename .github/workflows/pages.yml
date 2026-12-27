@@ -20,15 +20,18 @@ jobs:
       - uses: actions/checkout@v6
       - name: Validate application
         run: |
-          for file in dist/*.js; do node --check "$file"; done
-          node --check dist/sw.js
+          for file in ./*.js; do node --check "$file"; done
           node tests/engine.test.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Stage static app
+        run: |
+          mkdir -p _site
+          cp index.html *.js *.css content.json manifest.webmanifest icon-192.png icon-512.png _site/
       - name: Upload static app
         uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: _site
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4

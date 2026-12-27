@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
-require('../dist/engine-v023.js');
-require('../dist/plays-v101.js');
+require('../engine-v023.js');
+require('../plays-v101.js');
 const E=globalThis.FootballEngine,P=globalThis.FootballPlays;
 const scenes=[P.fieldIntro(),P.run(20,4,{huddle:true}),P.downRun(20,4,30),P.downRun(24,3,30),P.downRun(27,5,30),P.decision('go'),P.decision('punt'),...['td','fg','one','two','safety'].map(P.score)];
 for(const s of scenes){
