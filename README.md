@@ -1,6 +1,14 @@
 # アメフト観戦ガイド
 スマートフォン向け、外部API・CDN不要の静的PWA。GitHub Pages用の静的PWA。現時点は観戦前4講・観戦中6ページ（v1.0.1）。
 
+## ドキュメント・再利用
+
+- [設計と技術選定（PWA・CI/CD・GitHub Pages）](docs/architecture.md)
+- [別アプリの作り方・AIへの初期指示・リリースチェックリスト](docs/reuse.md)
+- [実行可能な汎用PWAスターター](templates/pwa-starter/README.md)：アメフト教材を含まない独立したひな型
+
+公開サイト：[アメフト観戦ガイド](https://mhirata.github.io/football-guide/)
+
 ## 構成
 - index.html：画面とシーンナビゲーション
 - style-v100.css：スタイルと拡大表示
@@ -17,7 +25,7 @@
 
 ## 更新
 版を上げるときは版付きファイル名、HTMLの football-guide メタ、SWのバージョン・事前キャッシュ一覧、アプリの期待バージョンをそろえる。旧キャッシュは新しい全ファイルの保存成功後に削除する。
-公開用の静的サイトは  の内容だけで動作する。HTTPS（ローカル検証は localhost）を使用する。
+公開用の静的サイトはリポジトリ直下の静的ファイルだけで動作する。HTTPS（ローカル検証は localhost）を使用する。
 
 ## データ検証
 node tests/engine.test.cjs

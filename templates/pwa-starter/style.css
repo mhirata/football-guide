@@ -1,0 +1,24 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172d43; background: #edf3f7; line-height: 1.65; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { max-width: 680px; margin: 0 auto; min-height: 100dvh; }
+header { padding: 18px 20px; display: flex; gap: 16px; justify-content: space-between; align-items: center; background: #193855; color: white; }
+header a { font-weight: 700; color: inherit; text-decoration: none; }
+header span { font-size: .85rem; }
+main { padding: 24px 20px 100px; }
+h1 { font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.2; margin: 0 0 16px; letter-spacing: -.035em; }
+h2 { font-size: 1.15rem; margin-top: 0; }
+p { margin: 0 0 16px; }
+.panel { padding: 20px; border: 1px solid #d6e2eb; border-radius: 14px; background: white; margin-bottom: 20px; }
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+input { display: block; width: 100%; font: inherit; min-height: 44px; border: 1px solid #a7b9c9; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; }
+button, .primary { display: block; width: 100%; font: inherit; text-decoration: none; text-align: center; background: #193855; color: white; border: none; border-radius: 9px; padding: 12px; min-height: 44px; margin: 10px 0; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid #cc7a15; outline-offset: 3px; }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin: 0 0 14px; }
+dt { color: #4a6074; } dd { text-align: right; margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+progress { width: 100%; accent-color: #287759; margin-bottom: 12px; }
+summary { cursor: pointer; font-weight: 650; }
+nav { display: flex; gap: 8px; position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%,680px); padding: 10px 12px max(10px,env(safe-area-inset-bottom)); background: #193855; }
+nav a { flex: 1; color: #fff; text-decoration: none; padding: 10px 4px; text-align: center; border-radius: 8px; }
+nav a[aria-current] { background: #426582; }
