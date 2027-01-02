@@ -1,5 +1,5 @@
-const VERSION='football-guide-v1.0.1';
-const FILES=['./','style-v100.css','engine-v023.js','plays-v101.js','app-v101.js','content.json','manifest.webmanifest','icon-192.png','icon-512.png'];
+const VERSION='football-guide-v1.1.0';
+const FILES=['./','style-v110.css','engine-v110.js','plays-v110.js','app-v110.js','content.json','manifest.webmanifest','icon-192.png','icon-512.png'];
 const base=self.registration.scope;
 // GitHub Pages may host multiple project sites on the same origin.
 const CACHE_PREFIX='football-guide:'+new URL(base).pathname+':';
@@ -21,7 +21,7 @@ self.addEventListener('install',event=>{
     if(new URL(response.url||url).origin!==new URL(base).origin)throw new Error('認証などによる別サイトへの転送');
     const ct=response.headers.get('content-type')||'';
     if(i===0){
-     if(!(await response.clone().text()).includes('name="football-guide" content="v1.0.1"'))throw new Error('アプリ本体ではない応答（認証画面等）');
+     if(!(await response.clone().text()).includes('name="football-guide" content="v1.1.0"'))throw new Error('アプリ本体ではない応答（認証画面等）');
     }else if(ct.includes('text/html'))throw new Error('教材ではなくHTMLが返されました');
     await cache.put(url,response);
    }

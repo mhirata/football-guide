@@ -17,8 +17,8 @@ function route(){
 }
 let deferredInstall=null;
 
-const APP_VERSION='v1.0.1';
-const EXPECTED_WORKER='football-guide-v1.0.1';
+const APP_VERSION='v1.1.0';
+const EXPECTED_WORKER='football-guide-v1.1.0';
 let installError='',installLog='初期化中',registering=false,registration=null,initTimer=null;
 function detail(text){installLog=text;$('detail').textContent='アプリ '+APP_VERSION+'\n'+text;}
 function setConnection(){const online=navigator.onLine;$('network').textContent=online?'オンライン':'オフライン';$('connection').textContent=online?'オンライン':'オフライン'}
@@ -41,7 +41,7 @@ async function refreshStatus(){
  }catch(e){if(!installError)setFailure('Service Workerと通信できません：'+e.message)}
 }
 async function preflight(){
- const list=['./','sw.js','app-v101.js','style-v100.css','engine-v023.js','plays-v101.js','content.json','manifest.webmanifest','icon-192.png','icon-512.png'];
+ const list=['./','sw.js','app-v110.js','style-v110.css','engine-v110.js','plays-v110.js','content.json','manifest.webmanifest','icon-192.png','icon-512.png'];
  const results=await Promise.all(list.map(async f=>{
   const c=new AbortController(),timer=setTimeout(()=>c.abort(),6000);
   try{const r=await fetch(f,{cache:'no-store',credentials:'same-origin',signal:c.signal});return f+' : '+r.status+' '+(r.headers.get('content-type')||'')+(r.redirected?' (転送あり)':'')+(new URL(r.url||location.href).origin!==location.origin?' (別サイト)':'')}
@@ -254,7 +254,7 @@ let extraPlayer=null;
 const extraPages={
  runpass:{num:2,title:'ランとパスの違い',time:'約8分',sections:['2つの攻め方','ラン','パス','使い分け'],render:[rpIntro,rpRun,rpPass,rpCompare],next:'roles'},
  strategy:{num:4,title:'作戦を選ぶ面白さ',time:'約7分',sections:['まず何を見る？','守備の配置','作戦を選ぶ','振り返り'],render:[strategyRead,strategyShell,strategyChoose,strategyReview],next:'home'},
- offense:{num:5,title:'オフェンスの作戦',time:'観戦中',sections:['ラン','パス'],render:[offenseRun,offensePass],next:'defense'},
+ offense:{num:5,title:'オフェンスの作戦',time:'観戦中',sections:['ラン・ブロック','パスルート','QB体験'],render:[offenseRun,offensePass,qbExperience],next:'defense'},
  defense:{num:6,title:'ディフェンスの駆け引き',time:'観戦中',sections:['マンとゾーン','ブリッツ','守備の読み方'],render:[defenseCoverage,defenseBlitz,strategyShell],next:'rules'},
  rules:{num:7,title:'反則とボールの行方',time:'観戦中',sections:['反則','攻守交代','キック'],render:[rulesFouls,rulesTurnover,rulesKicks],next:'clock'},
  clock:{num:8,title:'時間と試合の流れ',time:'観戦中',sections:['時計','終盤の選択'],render:[clockBasics,clockChoice],next:'watch'},
@@ -280,9 +280,9 @@ const host='<div id="extra-player-host"></div>';
 const pair=(label,desc)=>'<div><strong>'+label+'</strong>'+desc+'</div>';
 const refs=(items)=>'<div class="quick-ref">'+items.map(([a,b])=>pair(a,b)).join('')+'</div>';
 const choiceButtons=(items)=>'<div class="choice-grid extra-choices">'+items.map(([id,label,sub])=>'<button class="secondary" data-demo="'+id+'">'+label+(sub?'<small>'+sub+'</small>':'')+'</button>').join('')+'</div>';
-function mountExtra(scene,auto=false,isStatic=false){
+function mountExtra(scene,auto=false,isStatic=false,options={}){
  if(extraPlayer)extraPlayer.destroy();
- extraPlayer=new E.Player($('extra-player-host'),scene);
+ extraPlayer=new E.Player($('extra-player-host'),scene,options);
  if(isStatic)$('extra-player-host').querySelector('.anim').classList.add('static');
  if(auto)extraPlayer.play();
  return extraPlayer;
@@ -338,16 +338,50 @@ function strategyChoose(){
 }
 function strategyReview(){body(lead('次のプレーを予想してみよう','当たるかどうかより、何を考えて選んだかが楽しさ。')+refs([['オフェンス','守備がどこを警戒しているかを見て、そこから裏をかく。'],['ディフェンス','相手の好きな作戦や距離を読み、狙う場所を塞ぐ。'],['地味な成功','3〜4ヤードの前進、パスを投げられなくした守備にも価値がある。'],['現地なら','ボールが来ない選手まで見える。自分の注目選手を追う。']])+insight('<strong>ここまでで観戦前の説明は完了。</strong> あとは試合を楽しみながら、気になったときに次のページを開こう。')+notes('説明しすぎず、相手が興味を持ったポイントを会話の中心に。ボール以外の選手を見る、Sの人数を数える、衝突音を聞く、どれか一つでいい。'))}
 function offenseRun(){
- body(lead('ランにも種類がある','RBだけでなく、ボールを持たないOLを追おう。')+choiceButtons([['power','パワー','ガードが回り込む'],['zone','ゾーン','OLが連動する']])+host+'<div id="demo-info" class="insight"></div>'+notes('パワーは引っ張ってくるガード、ゾーンはOLの横の連携とRBの走路判断。模式図なので全てのチームがこの動きではない。'));
- demos([], 'power',id=>P.tactic(id),{power:'<strong>パワー：</strong> ガードが後方を回って走路を先導。RBがその後ろを走る例。',zone:'<strong>ゾーン：</strong> OLが同じ方向へ動き、守備の位置に合わせてブロック。RBが隙間を選ぶ例。'});
+ body(lead('ラン：ブロックで走路を作る','QB側から見て、右へのパワーとゾーンを比較。橙のT字線はブロッカーの予定移動。軌跡をONにすると実際の動きも追えます。')+choiceButtons([['power','パワー','ダウン・キックアウト・プル'],['zone','ゾーン','横の連動・カットバック']])+host+'<div id="demo-info" class="insight"></div><div id="block-assignments"></div>'+notes('右へ走るだけでなく、守備をどちらへ動かしたいかが重要。パワーは内側を封じ、外側をキックアウトし、引いたLGが先導。ゾーンは右へ流す中でRBが切り返す例。ブロックは相手の位置によって変わるため、あくまで一例。'));
+ const descriptions={power:'<strong>パワー右：</strong> C・RGは内へダウンブロック。TEは外のDLを外へ押し出し、LGが後ろを回ってLBをブロック。RBはその間を通る。',zone:'<strong>ゾーン右：</strong> OLが右に踏み出す。守備が流れた例で、RBは途中で逆側の隙間にカットバック。Cが2列目のLBへ上がる。'};
+ function pick(id,auto=false){
+  const scene=P.teachingRun(id);$('extra-scene').querySelectorAll('[data-demo]').forEach(b=>{b.classList.toggle('selected',b.dataset.demo===id);b.setAttribute('aria-pressed',String(b.dataset.demo===id))});
+  $('demo-info').innerHTML=descriptions[id];$('block-assignments').innerHTML='<details class="block-details"><summary>ブロック担当の例（誰が誰を）</summary><div class="block-list">'+scene.blocks.map(([o,d,why])=>'<span><b>'+o+' → '+d+'</b> '+why+'</span>').join('')+'</div><p class="tiny-note">DL・LBの番号は模式図内で区別するための識別子。現実は守備の反応で変わる。</p></details>';
+  mountExtra(scene,auto);
+ }
+ $('extra-scene').querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>pick(b.dataset.demo,true));pick('power');
 }
 function offensePass(){
- body(lead('パスルートを追う','レシーバーがどの方向へ走るか、守備のどこを狙うか。')+choiceButtons([['slant','スラント','内側へ斜めに切る'],['deep','ロングパス','深い位置を狙う']])+host+'<div id="demo-info" class="insight"></div>'+notes('注目選手をWR Xにしてルートを追う。ロングパスには投げるまでの時間が必要。短いパスでも捕球後に長く走れる。'));
- demos([], 'slant',id=>P.tactic(id),{slant:'<strong>スラント：</strong> WRが内側へ斜めに入り、守備の隙間を狙う。',deep:'<strong>ロングパス：</strong> WRが縦に走って深い位置で捕球。QBを守る時間がカギ。'});
+ body(lead('レシーバーのルートを見比べる','水色の破線は捕球地点までの予定ルート。ルートごとに、縦に何ヤード進んで、どこへ切るかを確認。')+choiceButtons([['slant','スラント','早く内へ斜め'],['out','アウト','縦から外へ'],['post','ポスト','深く内へ斜め'],['go','ゴー','縦へ走る'],['curl','カール','縦から手前に戻る']])+host+'<div id="demo-info" class="insight"></div>'+notes('左側のXを例にしているので、内は中央へ、外はサイドラインへ。反対側なら左右が逆。ルートの深さはチームや作戦で変わる。予定ルートと実際の軌跡を分けて見る。'));
+ demos([], 'slant',id=>P.routeDemo(id),{slant:'<strong>スラント：</strong> 短いステムから内側へ斜め。素早く投げて守備の手前を狙う。',out:'<strong>アウト：</strong> 縦に走ってサイドライン側へ90度近く切る。',post:'<strong>ポスト：</strong> 縦に深く走ってゴールポスト側へ斜めに切る。',go:'<strong>ゴー：</strong> ほぼまっすぐ縦に走り、守備の背後を狙う。',curl:'<strong>カール：</strong> 縦に走った後、QB側へ数ヤード戻って捕球する。'});
+}
+function qbExperience(){
+ body(lead('あなたがQBなら誰に投げる？','3rd & 8、自陣38ヤード。スナップ前と後の守備を観察し、8ヤード先の黄色いラインを越えるパスを考えよう。')+choiceButtons([['two','2ディープ','ゾーンの例'],['one','1ディープ','マンの例']])+'<div class="scoreline"><div><small>ダウンと距離</small><strong>3rd &amp; 8</strong></div><div><small>ボール位置</small><strong>自陣38 yd</strong></div></div>'+host+'<div class="qb-action"><button id="qb-snap">スナップして判断する</button></div><p id="qb-instruction" class="prompt" aria-live="polite"></p><div id="qb-targets" class="choice-grid qb-targets">'+P.qbRoutes.map(([id,label])=>'<button class="secondary" data-target="'+id+'" disabled><b>'+id+'</b><small>'+label+'</small></button>').join('')+'</div><div id="qb-result" class="insight" aria-live="polite">まず守備の配置を確認。</div><button id="qb-reset" class="secondary swap-button">もう一度</button>'+notes('2秒で判断する練習。黄色い線を越えるか、守備がパスコースにいるかを見る。成功・失敗は固定の教材例で確率予測ではない。深いSの人数からマン・ゾーンは断定できない。'));
+ let kind='two',stage='pre',revealed=false;
+ const buttons=[...$('qb-targets').querySelectorAll('button')];
+ const enable=on=>buttons.forEach(b=>b.disabled=!on);
+ const pick=id=>{
+  if(stage!=='read'||!buttons.some(b=>b.dataset.target===id))return;
+  stage='result';enable(false);$('qb-snap').disabled=true;
+  const next=P.qbDrill(kind,id),result=next.result;revealed=false;
+  $('qb-instruction').textContent=id+' を選択。パスの行方を見よう。';$('qb-result').textContent='パスを投げます…';
+  const player=mountExtra(next,false,false,{orientation:'vertical',onTime:t=>{
+   if(t>=2.8&&!revealed){revealed=true;const title=result.type==='interception'?'インターセプト・攻守交代':result.type==='incomplete'?'パス不成功':result.firstDown?'ファーストダウン獲得':'捕球成功・更新ならず';
+    $('qb-result').innerHTML='<strong>'+title+(result.type==='complete'?'（+'+result.gain+' yd）':'')+'</strong><br>'+result.explanation+(result.type==='complete'&&!result.firstDown?'<br>次は4th &amp; '+(8-result.gain)+'。':result.type==='incomplete'?'<br>次は4th &amp; 8。':'')+'<br>同じ守備で別の投げ先も試そう。';
+   }
+  }});player.seek(P.QB_READ);player.play();
+ };
+ const show=k=>{
+  kind=k;stage='pre';revealed=false;enable(false);$('qb-snap').disabled=false;
+  $('extra-scene').querySelectorAll('[data-demo]').forEach(b=>{b.classList.toggle('selected',b.dataset.demo===kind);b.setAttribute('aria-pressed',String(b.dataset.demo===kind))});
+  $('qb-instruction').textContent='深い位置にいるSは何人？ スナップすると2秒で止まります。';$('qb-result').textContent='まず守備の配置を確認。';
+  mountExtra(P.qbDrill(kind),false,false,{orientation:'vertical',onActorPick:pick,onTime:t=>{
+   if(t>=P.QB_READ&&stage==='pre'){stage='read';enable(true);$('qb-snap').disabled=true;$('qb-instruction').textContent='誰に投げる？ 選手をタップするか、下のボタンで選択。';$('qb-result').textContent='黄色い更新ラインと守備の位置を見て判断。'}
+   else if(t<P.QB_READ&&stage==='read'){stage='pre';enable(false);$('qb-snap').disabled=false;$('qb-instruction').textContent='もう一度、2秒まで再生しよう。'}
+  }});
+ };
+ $('extra-scene').querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>show(b.dataset.demo));buttons.forEach(b=>b.onclick=()=>pick(b.dataset.target));
+ $('qb-reset').onclick=()=>show(kind);$('qb-snap').onclick=()=>extraPlayer.play();show('two');
 }
 function defenseCoverage(){
  body(lead('マンとゾーン','相手を追うのか、エリアを守るのか。DBの動きを見比べよう。')+choiceButtons([['man','マンカバー','人を担当する'],['zone','ゾーンカバー','エリアを担当する']])+host+'<div id="demo-info" class="insight"></div>'+notes('CBの動きに着目する場面。マンとゾーンの混合もあり、深いSの人数だけで断定できない。攻撃は同じでも守備の動きが違う。'));
- demos([], 'man',id=>P.coverage(id),{man:'<strong>マン：</strong> CBは担当WRのルートに対応する。切り返しや反応が重要。',zone:'<strong>ゾーン：</strong> 守備が担当エリアへ移動し、ボールと周囲の選手を確認する。空いた隙間を攻撃に狙われることも。'});
+ demos([], 'man',id=>P.coverageTeaching(id),{man:'<strong>マン：</strong> CBは担当WRのルートに対応する。切り返しや反応が重要。',zone:'<strong>ゾーン：</strong> 守備が担当エリアへ移動し、ボールと周囲の選手を確認する。赤い破線枠は担当範囲の目安。空いた隙間を攻撃に狙われることも。'});
 }
 function defenseBlitz(){
  body(lead('ブリッツ：前に出る守備','通常のパスラッシュに人数を加え、QBが投げる時間を奪う。')+choiceButtons([['normal','通常ラッシュ','後方カバーを確保'],['blitz','ブリッツ','LBもQBへ']])+host+'<div id="demo-info" class="insight"></div>'+insight('サックできれば大きな成功。ただし、前に出た分だけ後方のカバーが薄くなる場合がある。')+notes('ボールを持つQBの前に赤い選手が迫るのを見よう。サックだけが成功ではない。投げ急がせるのも守備の勝ち。'));

@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="football-guide" content="v1.0.1">
+<meta name="football-guide" content="v1.1.0">
 <meta name="theme-color" content="#122b23">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>アメフト観戦ガイド</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="stylesheet" href="./style-v100.css">
-<script defer src="./engine-v023.js"></script>
-<script defer src="./plays-v101.js"></script>
-<script defer src="./app-v101.js"></script>
+<link rel="stylesheet" href="./style-v110.css">
+<script defer src="./engine-v110.js"></script>
+<script defer src="./plays-v110.js"></script>
+<script defer src="./app-v110.js"></script>
 </head>
 <body>
 <header><a href="#home" class="brand"><span class="ball">⬭</span> FOOTBALL GUIDE</a><span id="network" class="network">確認中</span></header>
@@ -21,7 +21,7 @@
 <section id="home" class="screen">
   <div class="hero"><p class="eyebrow">観戦ガイド</p><h1>アメフトを<br>もっと楽しもう。</h1><p>陣地・選手・作戦。試合の見え方が変わる。</p>
   <div class="hero-field" aria-hidden="true"><span>20</span><span>30</span><span>40</span><span>50</span><b>🏈</b></div></div>
-  <h2>観戦前の4講 · 約30分</h2><div class="menu"><a href="#play"><span>01</span><div><strong>陣地を取り合うスポーツ</strong><small>8分 · ダウン・パント・得点</small></div><b>›</b></a><a href="#runpass"><span>02</span><div><strong>ランとパスの違い</strong><small>8分 · メリット・デメリット</small></div><b>›</b></a><a href="#roles"><span>03</span><div><strong>異なる能力を持った11人</strong><small>7分 · 役割・体格・能力</small></div><b>›</b></a><a href="#strategy"><span>04</span><div><strong>作戦を選ぶ面白さ</strong><small>7分 · 残り距離と守備の配置</small></div><b>›</b></a></div><h2>観戦中に気になったら</h2><div class="menu"><a href="#offense"><span>05</span><div><strong>オフェンスの作戦</strong><small>パワー・ゾーン・スラント・ロングパス</small></div><b>›</b></a><a href="#defense"><span>06</span><div><strong>ディフェンスの駆け引き</strong><small>マン・ゾーン・ブリッツ</small></div><b>›</b></a><a href="#rules"><span>07</span><div><strong>反則とボールの行方</strong><small>ブロック・パス・ターンオーバー</small></div><b>›</b></a><a href="#clock"><span>08</span><div><strong>時間と試合の流れ</strong><small>時計・タイムアウト・終盤</small></div><b>›</b></a><a href="#watch"><span>09</span><div><strong>現地観戦の見どころ</strong><small>ボール以外の動き・衝突音</small></div><b>›</b></a><a href="#ricebowl"><span>10</span><div><strong>今回のライスボウル</strong><small>対戦チーム・注目選手</small></div><b>›</b></a></div></section>
+  <h2>観戦前の4講 · 約30分</h2><div class="menu"><a href="#play"><span>01</span><div><strong>陣地を取り合うスポーツ</strong><small>8分 · ダウン・パント・得点</small></div><b>›</b></a><a href="#runpass"><span>02</span><div><strong>ランとパスの違い</strong><small>8分 · メリット・デメリット</small></div><b>›</b></a><a href="#roles"><span>03</span><div><strong>異なる能力を持った11人</strong><small>7分 · 役割・体格・能力</small></div><b>›</b></a><a href="#strategy"><span>04</span><div><strong>作戦を選ぶ面白さ</strong><small>7分 · 残り距離と守備の配置</small></div><b>›</b></a></div><h2>観戦中に気になったら</h2><div class="menu"><a href="#offense"><span>05</span><div><strong>オフェンスの作戦</strong><small>ブロック方向・パスルート・QB体験</small></div><b>›</b></a><a href="#defense"><span>06</span><div><strong>ディフェンスの駆け引き</strong><small>マン・ゾーン・ブリッツ</small></div><b>›</b></a><a href="#rules"><span>07</span><div><strong>反則とボールの行方</strong><small>ブロック・パス・ターンオーバー</small></div><b>›</b></a><a href="#clock"><span>08</span><div><strong>時間と試合の流れ</strong><small>時計・タイムアウト・終盤</small></div><b>›</b></a><a href="#watch"><span>09</span><div><strong>現地観戦の見どころ</strong><small>ボール以外の動き・衝突音</small></div><b>›</b></a><a href="#ricebowl"><span>10</span><div><strong>今回のライスボウル</strong><small>対戦チーム・注目選手</small></div><b>›</b></a></div></section>
 <section id="play" class="screen" hidden>
  <div class="lesson-title"><div><p class="eyebrow">第1講 · 約8分</p><h1>陣地を取り合うスポーツ</h1></div><span class="page-counter" id="scene-count"></span></div>
  <div class="scene-progress" id="scene-progress"></div>
@@ -52,6 +52,6 @@
 </section>
 </main>
 <nav><a href="#home" id="navhome">ガイド</a><a href="#offline" id="navoffline">オフライン準備 <span id="navstatus">●</span></a></nav>
-<footer>観戦前4講・観戦中6ページ · v1.0.1</footer>
+<footer>観戦前4講・観戦中6ページ · v1.1.0</footer>
 </body>
 </html>
